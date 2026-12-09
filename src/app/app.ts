@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PERFIL } from './data/perfil';
+import { Cabecera } from './secciones/cabecera/cabecera';
+import { Cifras } from './secciones/cifras/cifras';
+import { Contacto } from './secciones/contacto/contacto';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [Cabecera, Cifras, Contacto],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly title = signal('portfolio');
+  protected readonly perfil = PERFIL;
 }

@@ -1,0 +1,85 @@
+.contacto {
+  padding-top: 96px;
+}
+
+.contacto__bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 64px;
+  border-radius: 28px;
+  background: var(--tarjeta-clara);
+  border: 1px solid #2d3770;
+}
+
+.contacto__texto {
+  flex: 999 1 520px;
+  min-width: 0;
+}
+
+.contacto__titulo {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.contacto__busco {
+  margin-top: 22px;
+  max-width: 560px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+
+.contacto__acciones {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contacto__email {
+  min-height: 56px;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contacto__redes {
+  display: flex;
+  gap: 14px;
+}
+
+.contacto__redes .boton {
+  flex: 1;
+}
+
+.pie {
+  padding-block: 40px 48px;
+  font-size: 14px;
+  color: var(--texto-apagado);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .contacto {
+    padding-top: 64px;
+  }
+
+  .contacto__bloque {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .contacto__texto {
+    flex-basis: 100%;
+  }
+
+  .contacto__email {
+    font-size: 15px;
+    padding: 0 16px;
+  }
+}

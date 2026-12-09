@@ -1,0 +1,20 @@
+<section id="contacto" class="contenedor contacto">
+  <div class="contacto__bloque">
+    <div class="contacto__texto">
+      <h2 class="contacto__titulo">¿Trabajamos juntos?</h2>
+      <p class="contacto__busco">{{ perfil().busco }}</p>
+    </div>
+    <div class="contacto__acciones">
+      <a class="boton boton--primario contacto__email" [href]="'mailto:' + perfil().email">{{ perfil().email }}</a>
+      <div class="contacto__redes">
+        @if (perfil().linkedin; as linkedin) {
+          <a class="boton boton--secundario" [href]="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        }
+        <a class="boton boton--secundario" [href]="perfil().github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="contenedor pie">
+  <p>© 2026 {{ perfil().nombre }}. Hecho con Angular.</p>
+</footer>

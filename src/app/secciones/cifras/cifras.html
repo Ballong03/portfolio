@@ -1,0 +1,10 @@
+<section class="cifras" aria-label="En cifras">
+  <ul class="contenedor cifras__lista">
+    @for (cifra of cifras(); track cifra.texto) {
+      <li class="cifras__item">
+        <span class="cifras__valor">{{ cifra.valor }}</span>
+        <span class="cifras__texto">{{ cifra.texto }}</span>
+      </li>
+    }
+  </ul>
+</section>
