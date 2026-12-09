@@ -1,0 +1,47 @@
+<section id="proyectos" class="contenedor proyectos">
+  <h2 class="titulo-seccion">Proyectos</h2>
+  <p class="entradilla-seccion">Mi app propia y los proyectos en los que he trabajado en empresa.</p>
+  <div class="proyectos__rejilla">
+    @for (proyecto of proyectos(); track proyecto.nombre) {
+      <article class="proyecto" [class.proyecto--destacado]="proyecto.destacado">
+        <div class="proyecto__visual">
+          @if (proyecto.imagen; as imagen) {
+            <img [src]="imagen.src" [alt]="imagen.alt" width="1440" height="900" loading="lazy" decoding="async" />
+          } @else if (proyecto.maqueta === 'panel') {
+            <div class="maqueta maqueta--panel" aria-hidden="true">
+              <div class="maqueta__lateral"></div>
+              <div class="maqueta__contenido">
+                <div class="maqueta__linea"></div>
+                <div class="maqueta__kpis"><div></div><div></div><div class="maqueta__acento"></div></div>
+                <div class="maqueta__grafico"></div>
+              </div>
+            </div>
+          } @else {
+            <div class="maqueta maqueta--formulario" aria-hidden="true">
+              <div class="maqueta__linea"></div>
+              <div class="maqueta__campo"></div>
+              <div class="maqueta__campo"></div>
+              <div class="maqueta__campo"></div>
+              <div class="maqueta__boton"></div>
+            </div>
+          }
+        </div>
+        <div class="proyecto__cuerpo">
+          <p class="proyecto__etiqueta">{{ proyecto.etiqueta }}</p>
+          <h3 class="proyecto__nombre">{{ proyecto.nombre }}</h3>
+          <p class="proyecto__descripcion">{{ proyecto.descripcion }}</p>
+          @if (proyecto.enlaces.length) {
+            <div class="proyecto__enlaces">
+              @for (enlace of proyecto.enlaces; track enlace.url) {
+                <a [href]="enlace.url" target="_blank" rel="noopener noreferrer">{{ enlace.texto }}</a>
+              }
+            </div>
+          }
+          @if (proyecto.nota) {
+            <p class="proyecto__nota">{{ proyecto.nota }}</p>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

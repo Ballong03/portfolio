@@ -1,0 +1,42 @@
+.stack {
+  padding-block: 96px 40px;
+}
+
+.stack__rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.stack__tarjeta {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+}
+
+.stack__tarjeta h3 {
+  font-size: 20px;
+}
+
+.stack__tarjeta ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #d7dbf5;
+}
+
+@media (max-width: 900px) {
+  .stack__rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stack {
+    padding-top: 64px;
+  }
+}

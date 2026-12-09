@@ -1,0 +1,91 @@
+.trayectoria {
+  padding-block: 80px 0;
+}
+
+.trayectoria__rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.trayectoria__tarjeta {
+  padding: 32px;
+  border-radius: 18px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+}
+
+.trayectoria__tarjeta h3 {
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.hitos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+  border-left: 2px solid #2d3770;
+}
+
+.hito {
+  position: relative;
+}
+
+.hito::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #7c6cff;
+  background: var(--tarjeta);
+}
+
+.hito--actual::before {
+  left: -34px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: #7c6cff;
+  box-shadow: 0 0 0 4px #24215a;
+}
+
+.hito__fecha {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.hito__titulo {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.trayectoria__otra {
+  margin-top: 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--texto-apagado);
+}
+
+@media (max-width: 900px) {
+  .trayectoria__rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .trayectoria {
+    padding-top: 64px;
+  }
+
+  .trayectoria__tarjeta {
+    padding: 24px;
+  }
+}

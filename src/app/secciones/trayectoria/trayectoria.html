@@ -1,0 +1,25 @@
+<section id="experiencia" class="contenedor trayectoria">
+  <h2 class="titulo-seccion">Experiencia y formación</h2>
+  <div class="trayectoria__rejilla">
+    <div class="trayectoria__tarjeta">
+      <h3>Experiencia</h3>
+      <ng-container *ngTemplateOutlet="lista; context: { $implicit: experiencia() }" />
+      <p class="trayectoria__otra">{{ otraExperiencia() }}</p>
+    </div>
+    <div class="trayectoria__tarjeta">
+      <h3>Formación</h3>
+      <ng-container *ngTemplateOutlet="lista; context: { $implicit: formacion() }" />
+    </div>
+  </div>
+</section>
+
+<ng-template #lista let-hitos>
+  <ol class="hitos">
+    @for (hito of hitos; track hito.titulo) {
+      <li class="hito" [class.hito--actual]="hito.actual">
+        <p class="hito__fecha">{{ hito.fecha }}</p>
+        <p class="hito__titulo">{{ hito.titulo }}</p>
+      </li>
+    }
+  </ol>
+</ng-template>

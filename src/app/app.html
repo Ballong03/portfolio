@@ -1,5 +1,13 @@
 <app-cabecera [perfil]="perfil" />
 <main>
+  <app-hero [perfil]="perfil" />
   <app-cifras [cifras]="perfil.cifras" />
+  <app-stack [grupos]="perfil.stack" />
+  <app-proyectos [proyectos]="perfil.proyectos" />
+  <app-trayectoria
+    [experiencia]="perfil.experiencia"
+    [formacion]="perfil.formacion"
+    [otraExperiencia]="perfil.otraExperiencia"
+  />
   <app-contacto [perfil]="perfil" />
 </main>

@@ -1,0 +1,16 @@
+<section id="stack" class="contenedor stack">
+  <h2 class="titulo-seccion">Con qué trabajo</h2>
+  <p class="entradilla-seccion">Las tecnologías que más he usado en clase, en prácticas y en mis proyectos.</p>
+  <div class="stack__rejilla">
+    @for (grupo of grupos(); track grupo.titulo) {
+      <div class="stack__tarjeta">
+        <h3>{{ grupo.titulo }}</h3>
+        <ul>
+          @for (elemento of grupo.elementos; track elemento) {
+            <li>{{ elemento }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

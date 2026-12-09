@@ -1,0 +1,41 @@
+<section id="inicio" class="contenedor hero">
+  <div class="hero__texto">
+    <p class="hero__etiqueta">{{ perfil().puesto }} · {{ perfil().ciudad }}</p>
+    <h1 class="hero__titular">
+      @for (linea of lineasTitular(); track $index; let ultima = $last) {
+        {{ linea }}
+        @if (ultima) {
+          <span class="hero__cursor" aria-hidden="true">_</span>
+        } @else {
+          <br />
+        }
+      }
+    </h1>
+    <p class="hero__intro">{{ perfil().intro }}</p>
+    <div class="hero__acciones">
+      <a class="boton boton--primario" href="#proyectos">Ver mis proyectos</a>
+      <a class="boton boton--secundario" [href]="perfil().cv" download>
+        Descargar CV
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg>
+      </a>
+    </div>
+    <p class="hero__subtitulo" id="tecnologias-hero">Tecnologías con las que trabajo</p>
+    <ul class="hero__tecnologias" aria-labelledby="tecnologias-hero">
+      @for (tec of perfil().tecnologias; track tec.nombre) {
+        <li
+          class="hero__tecnologia"
+          [attr.title]="tec.nombre"
+          [style.background]="tec.fondo"
+          [style.color]="tec.color"
+          [style.border-color]="tec.borde ?? tec.fondo"
+        >
+          <span aria-hidden="true">{{ tec.abreviatura }}</span>
+          <span class="solo-lectores">{{ tec.nombre }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="hero__avatar">
+    <app-avatar />
+  </div>
+</section>
