@@ -1,59 +1,59 @@
-# Portfolio
+# Portfolio · Diego Ballonga Padilla
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Portfolio personal de Diego Ballonga, desarrollador web full-stack en Zaragoza.
 
-## Development server
+**En producción:** https://diegoballonga.vercel.app
 
-To start a local development server, run:
+Está hecho con **Angular 22** y prerenderizado a HTML estático, de modo que Google lee todo el contenido sin ejecutar JavaScript. Se publica en **Vercel**.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Arrancarlo en local
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Actualizar el contenido
+
+Todo el texto de la web está en un único archivo: **`src/app/data/perfil.ts`**.
+Para añadir un trabajo, un proyecto o una tecnología, edita ese archivo y no toques los componentes.
+
+- **LinkedIn:** pon la URL en `linkedin` (ahora vale `null` y el botón no aparece) y añádela también a `sameAs` en `src/index.html`.
+- **Proyectos:** cada proyecto puede llevar una captura (`imagen`) o, si es privado, un dibujo (`maqueta: 'panel' | 'formulario'`).
+
+## Imágenes y CV
+
+| Archivo | Cómo se genera |
+|---|---|
+| `public/cv/Diego-Ballonga-Padilla-CV.pdf` | `CV_TELEFONO="+34 …" node scripts/generar-cv.mjs` (usa los datos de `perfil.ts`; el teléfono solo va en el PDF) |
+| `public/og.png` | `node scripts/generar-og.mjs` (vista previa al compartir el enlace) |
+| `public/img/zaragoza-a-paso.webp` | Captura real: `node scripts/captura-zap.mjs`. Portada provisional: `node scripts/portada-zap.mjs`. También puedes poner tu propia captura (1440×900, WebP). |
+
+Si tienes tu propio CV, sustituye el PDF manteniendo el mismo nombre.
+
+## Pruebas
 
 ```bash
-ng generate --help
+npm run build && npm run check:html   # HTML final: SEO, contenido sin JS, sin teléfonos
+npx ng test --watch=false             # pruebas unitarias
+npm run e2e                           # navegador: navegación, móvil, teclado y accesibilidad (axe)
 ```
 
-## Building
+## Publicar
 
-To build the project run:
+Cada `git push` a `main` se publica solo en Vercel.
 
-```bash
-ng build
-```
+**Primera vez:**
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. En [vercel.com](https://vercel.com), entra con tu cuenta de GitHub → **Add New… → Project** → importa `Ballong03/portfolio`.
+2. Nombre del proyecto: **`diegoballonga`**. La configuración ya está en `vercel.json`, así que basta con pulsar **Deploy**.
+3. Si `diegoballonga.vercel.app` estuviera ocupado, cambia la URL en `src/app/data/sitio.ts`, `src/index.html`, `public/robots.txt`, `public/sitemap.xml` y `scripts/comprobar-html.mjs`.
 
-## Running unit tests
+## Que salga en Google
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Entra en [Google Search Console](https://search.google.com/search-console) → **Añadir propiedad** → **Prefijo de la URL** → `https://diegoballonga.vercel.app/`.
+2. Verifica la propiedad con la opción **Etiqueta HTML**: añade la `<meta name="google-site-verification" …>` que te den en `src/index.html`, haz push y pulsa **Verificar**.
+3. En **Sitemaps**, envía `sitemap.xml`.
+4. En **Inspección de URLs**, pega la dirección y pulsa **Solicitar indexación**.
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Google tarda entre unos días y un par de semanas en mostrarla. Ayuda mucho enlazar el portfolio desde tu LinkedIn y tu perfil de GitHub.
