@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "check:html": "node scripts/comprobar-html.mjs"
+    "check:html": "node scripts/comprobar-html.mjs",
+    "e2e": "playwright test --trace off"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -20,8 +21,6 @@
     "@angular/platform-server": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -29,8 +28,10 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.12.0",
+    "http-server": "^14.1.1",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "sharp": "^0.35.6",

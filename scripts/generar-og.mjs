@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const avatarHtml = readFileSync('src/app/secciones/avatar/avatar.html', 'utf8');
 const svg = avatarHtml.match(/<svg class="avatar__dibujo"[\s\S]*?<\/svg>/)[0];
 const fuente = (peso) =>
-  readFileSync(`node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-${peso}-normal.woff2`).toString('base64');
+  readFileSync(`public/fonts/jakarta-${peso}.woff2`).toString('base64');
 
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:J;font-weight:500;src:url(data:font/woff2;base64,${fuente(500)})}

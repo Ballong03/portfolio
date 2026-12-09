@@ -13,7 +13,7 @@ const { code } = await transform(readFileSync('src/app/data/perfil.ts', 'utf8'),
 const { PERFIL: p } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 
 const fuente = (peso) =>
-  readFileSync(`node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-${peso}-normal.woff2`).toString('base64');
+  readFileSync(`public/fonts/jakarta-${peso}.woff2`).toString('base64');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const hitos = (lista) =>
   lista.map((h) => `<li><span class="fecha">${esc(h.fecha)}</span><strong>${esc(h.titulo)}</strong></li>`).join('');
