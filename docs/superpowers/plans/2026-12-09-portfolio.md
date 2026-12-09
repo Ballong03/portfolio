@@ -15,7 +15,7 @@
 - Idioma `es`. Todos los textos visibles, en español y tal como aparecen en el artboard de referencia.
 - Colores: fondo `#0a0f24`, franja `#0e1430`, tarjeta `#10163a`, borde `#232c55`, texto `#eef0ff`, texto secundario `#aab1d6`, botón `#5b4bff` (texto blanco), acento `#a99cff` / `#c3baff`, apagado `#8f97c2`.
 - Fuentes autoalojadas: Plus Jakarta Sans (400–800) para todo; JetBrains Mono (400, 500) solo para código. Nada de Google Fonts.
-- No hay datos inventados, porcentajes de habilidad ni testimonios. El teléfono `[teléfono]` solo aparece en el CV en PDF, nunca en la web.
+- No hay datos inventados, porcentajes de habilidad ni testimonios. El teléfono solo aparece en el CV en PDF, nunca en la web.
 - Sin foto real: se usa el avatar SVG.
 - WCAG 2.1 AA: contraste ≥ 4,5:1, foco visible (`outline: 3px solid #a99cff`), objetivos táctiles ≥ 44 px, cursor animado desactivado con `prefers-reduced-motion`.
 - La web se ve bien desde 360 px de ancho, sin scroll horizontal.
@@ -102,7 +102,7 @@ export const PERFIL: Perfil;
 
 - [ ] **Step 1: Test (falla)** en `perfil.spec.ts`:
   - `PERFIL.nombre === 'Diego Ballonga Padilla'`, `email === 'diegoballonga@gmail.com'`, `github === 'https://github.com/Ballong03'`, `linkedin === null`, `cv === '/cv/Diego-Ballonga-Padilla-CV.pdf'`.
-  - `JSON.stringify(PERFIL)` no contiene `[teléfono]` ni ningún `%`.
+  - `JSON.stringify(PERFIL)` no contiene ningún teléfono (`+34`, `tel:` o 9 cifras de móvil) ni ningún `%`.
   - Hay 3 proyectos; solo el primero (`Zaragoza a Paso`) es `destacado` y tiene los enlaces `https://zaragoza-a-paso.vercel.app` y `https://github.com/Ballong03/zaragoza-accesible`; los otros dos tienen `enlaces: []` y `nota: 'Proyecto de empresa, código privado'`.
   - `cifras.map(c => c.valor)` es `['3','2','1','6']`; hay 8 tecnologías; 3 hitos de experiencia (solo el primero `actual`) y 4 de formación.
 - [ ] **Step 2:** `npx ng test --watch=false` → FAIL (módulo no existe).
@@ -169,13 +169,13 @@ export const PERFIL: Perfil;
   - los textos «Zaragoza a Paso», «Scann Digital» y «¿Trabajamos juntos?»;
   - exactamente un `<h1`; ningún `href="#linkedin"`.
   
-  Además: `robots.txt` y `sitemap.xml` existen en `dist`, y **ningún archivo de `dist/portfolio/browser` salvo el PDF contiene `[teléfono]`** (se busca en texto en todos los archivos).
+  Además: `robots.txt` y `sitemap.xml` existen en `dist`, y **ningún archivo de `dist/portfolio/browser` salvo el PDF contiene un teléfono** (`+34` o `tel:`).
 - [ ] **Step 2:** `npm run build && npm run check:html` → FAIL.
 - [ ] **Step 3:** Escribir las etiquetas en `index.html`, el favicon, `robots.txt` (`Allow: /` + `Sitemap:`) y `sitemap.xml`.
 - [ ] **Step 4: Imágenes.**
   - `captura-zap.mjs`: abre `https://zaragoza-a-paso.vercel.app` a 1440×900, pulsa «Ver el mapa mientras tanto» si aparece la pantalla de carga, espera a que se vea el mapa y guarda una captura WebP (calidad 80) mediante `sharp` (devDependency). Si no se puede generar, se pide la captura a Diego.
   - `generar-og.mjs`: renderiza un HTML de 1200×630 con el avatar, el nombre y el puesto en los colores del sitio, y lo guarda como `og.png`.
-- [ ] **Step 5: CV.** `cv.html` es un A4 de una página con los mismos datos que `PERFIL` **más el teléfono** (`[teléfono]`), en blanco y negro con acento `#5b4bff`. `generar-cv.mjs` lo convierte a PDF con `page.pdf({ format: 'A4' })`. Si Diego aporta su propio CV, se reemplaza el archivo.
+- [ ] **Step 5: CV.** `cv.html` es un A4 de una página con los mismos datos que `PERFIL` **más el teléfono** (leído de la variable `CV_TELEFONO`, para que no quede en el código público), en blanco y negro con acento `#5b4bff`. `generar-cv.mjs` lo convierte a PDF con `page.pdf({ format: 'A4' })`. Si Diego aporta su propio CV, se reemplaza el archivo.
 - [ ] **Step 6:** `npm run build && npm run check:html` → PASS. Abrir el PDF y la `og.png` y revisarlos a ojo.
 - [ ] **Step 7: Commit** `feat: SEO, imágenes y CV`.
 

@@ -11,7 +11,7 @@ describe('PERFIL', () => {
 
   it('no publica el teléfono ni porcentajes de habilidad', () => {
     const texto = JSON.stringify(PERFIL);
-    expect(texto).not.toMatch(/\+34|tel:/);
+    expect(texto).not.toMatch(/\+34|tel:|\b[67]\d{2} ?\d{2} ?\d{2} ?\d{2}\b/);
     expect(texto).not.toContain('%');
   });
 

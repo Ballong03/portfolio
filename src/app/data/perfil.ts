@@ -123,7 +123,7 @@ export const PERFIL: Perfil = {
       ],
       imagen: {
         src: '/img/zaragoza-a-paso.webp',
-        alt: 'Mapa de Zaragoza a Paso con una ruta accesible calculada',
+        alt: 'Logotipo de Zaragoza a Paso, navegación urbana inclusiva',
       },
     },
     {
