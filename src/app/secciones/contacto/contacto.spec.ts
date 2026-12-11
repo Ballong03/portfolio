@@ -25,7 +25,7 @@ describe('Contacto', () => {
   });
 
   it('no muestra LinkedIn mientras no haya enlace', () => {
-    expect(enlaces(crear()).some((a) => a.textContent?.includes('LinkedIn'))).toBe(false);
+    expect(enlaces(crear({ ...PERFIL, linkedin: null })).some((a) => a.textContent?.includes('LinkedIn'))).toBe(false);
   });
 
   it('muestra LinkedIn cuando hay enlace', () => {

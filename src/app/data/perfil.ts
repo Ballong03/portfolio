@@ -80,7 +80,7 @@ export const PERFIL: Perfil = {
     'Empecé programando autómatas industriales y hoy desarrollo aplicaciones completas, de la base de datos a la interfaz, con Angular, Java y Spring Boot.',
   email: 'diegoballonga@gmail.com',
   github: 'https://github.com/Ballong03',
-  linkedin: null,
+  linkedin: 'https://www.linkedin.com/in/diegoballonga/',
   cv: '/cv/Diego-Ballonga-Padilla-CV.pdf',
 
   tecnologias: [

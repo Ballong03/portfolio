@@ -56,6 +56,7 @@ for (const texto of ['Zaragoza a Paso', 'Scann Digital', '¿Trabajamos juntos?']
 }
 comprobar((html.match(/<h1[\s>]/g) ?? []).length === 1, 'Debe haber exactamente un <h1>');
 comprobar(!html.includes('href="#linkedin"'), 'Hay un enlace de LinkedIn vacío');
+comprobar(html.includes('href="https://www.linkedin.com/in/diegoballonga/"'), 'Falta el enlace a LinkedIn');
 
 // --- Archivos públicos ---
 for (const archivo of ['robots.txt', 'sitemap.xml', 'og.png', 'favicon.svg', 'img/zaragoza-a-paso.webp', 'cv/Diego-Ballonga-Padilla-CV.pdf']) {

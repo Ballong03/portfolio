@@ -5,7 +5,7 @@ describe('PERFIL', () => {
     expect(PERFIL.nombre).toBe('Diego Ballonga Padilla');
     expect(PERFIL.email).toBe('diegoballonga@gmail.com');
     expect(PERFIL.github).toBe('https://github.com/Ballong03');
-    expect(PERFIL.linkedin).toBeNull();
+    expect(PERFIL.linkedin).toBe('https://www.linkedin.com/in/diegoballonga/');
     expect(PERFIL.cv).toBe('/cv/Diego-Ballonga-Padilla-CV.pdf');
   });
 

@@ -18,7 +18,7 @@ npm start          # http://localhost:4200
 Todo el texto de la web está en un único archivo: **`src/app/data/perfil.ts`**.
 Para añadir un trabajo, un proyecto o una tecnología, edita ese archivo y no toques los componentes.
 
-- **LinkedIn:** pon la URL en `linkedin` (ahora vale `null` y el botón no aparece) y añádela también a `sameAs` en `src/index.html`.
+- **LinkedIn:** la URL está en `linkedin` y en `sameAs` de `src/index.html`; si cambia, actualiza las dos (con `null` el botón desaparece).
 - **Proyectos:** cada proyecto puede llevar una captura (`imagen`) o, si es privado, un dibujo (`maqueta: 'panel' | 'formulario'`).
 
 ## Imágenes y CV
